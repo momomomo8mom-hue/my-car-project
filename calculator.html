@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>حاسبة الكمية | عالم الدهانات</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>حاسبة كمية الدهان</h1>
+    <p>أدخل مساحة الجدران لتعرف كم لتر تحتاج</p>
+</header>
+
+<nav>
+    <a href="index.html">الرئيسية</a>
+    <a href="types.html">أنواع الدهانات</a>
+    <a href="gallery.html">المعرض</a>
+    <a href="tips.html">نصائح</a>
+    <a href="calculator.html">الحاسبة</a>
+    <a href="contact.html">اتصل بنا</a>
+</nav>
+
+<div class="container">
+    <div class="card">
+        <h3>احسب كميتك بنفسك</h3>
+        <br>
+        <label>طول الجدار (بالمتر):</label><br>
+        <input type="number" id="width" placeholder="مثلاً: 5"><br><br>
+        
+        <label>ارتفاع الجدار (بالمتر):</label><br>
+        <input type="number" id="height" placeholder="مثلاً: 3"><br><br>
+        
+        <button onclick="calculatePaint()" style="padding: 10px 20px; cursor: pointer;">احسب الآن</button>
+        
+        <h4 id="result" style="color: #2c3e50; margin-top: 20px;"></h4>
+    </div>
+</div>
+
+<script>
+    function calculatePaint() {
+        let w = document.getElementById('width').value;
+        let h = document.getElementById('height').value;
+        let area = w * h;
+        // افتراضياً: اللتر الواحد يغطي 10 متر مربع
+        let liters = area / 10;
+        
+        if(area > 0) {
+            document.getElementById('result').innerHTML = 
+                "مساحة الجدار: " + area + " متر مربع. <br> ستحتاج تقريباً إلى: " + liters + " لتر من الدهان.";
+        } else {
+            document.getElementById('result').innerHTML = "يرجى إدخال أرقام صحيحة.";
+        }
+    }
+</script>
+
+<footer> جميع الحقوق محفوظة &copy; 2026 </footer>
+</body>
+</html>
